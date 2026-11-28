@@ -6,16 +6,24 @@ import './Experience.css';
 const experiences = [
   {
     icon: FaBriefcase,
-    date: 'Staj • 20 Gün (Yaz Stajı)',
+    date: 'Staj • 2. Dönem • 20 Gün (Yaz Stajı)',
+    title: 'Meeapps',
+    subtitle: 'Yazılım Stajyeri — İTÜ Teknokent, İstanbul',
+    items: [
+      'TRY paritelerinde arbitraj fırsatları ve spread yapısı analiz edildi',
+      'Order book akışı incelenerek emir konumlandırma stratejileri geliştirildi',
+      'Go ile piyasa verisi işleme ve strateji geliştirme çalışmaları yürütüldü',
+    ],
+  },
+  {
+    icon: FaBriefcase,
+    date: 'Staj • 1. Dönem • 20 Gün (Yaz Stajı)',
     title: 'Meeapps',
     subtitle: 'Yazılım Stajyeri — İTÜ Teknokent, İstanbul',
     items: [
       'Borsa uygulamasına yönelik kullanıcı dokümantasyonu hazırlandı',
       'Ekip ile ortak proje geliştirme ve kod inceleme süreçlerine katılım sağlandı',
       'Teknokent ekosistemi ve startup ortamı hakkında pratik deneyim kazanıldı',
-      'TRY paritelerinde arbitraj fırsatları ve spread yapısı analiz edildi',
-      'Order book akışı incelenerek emir konumlandırma stratejileri geliştirildi',
-      'Go ile piyasa verisi işleme ve strateji geliştirme çalışmaları yürütüldü',
     ],
   },
   {
@@ -51,7 +59,7 @@ const Experience = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
           >
             {experiences.map((exp) => (
-                <div className="experience-item" key={exp.title}>
+                <div className="experience-item" key={exp.date}>
                   <div className="experience-point">
                     <exp.icon />
                   </div>
