@@ -73,12 +73,14 @@ const Home = () => {
             <span className="skill-tag">Java</span>
             <span className="skill-tag">C#</span>
             <span className="skill-tag">JavaScript</span>
+            <span className="skill-tag">Go</span>
             <span className="skill-tag">React</span>
             <span className="skill-tag">HTML & CSS</span>
             <span className="skill-tag">PyQt5</span>
             <span className="skill-tag">Makine Öğrenmesi</span>
             <span className="skill-tag">Görüntü İşleme</span>
-            <span className="skill-tag">SQLite</span>
+            <span className="skill-tag">SQL</span>
+            <span className="skill-tag">Git & GitHub</span>
           </div>
         </motion.div>
       </div>

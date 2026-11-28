@@ -30,6 +30,12 @@ const Skills = () => {
                     level: 60,
                     description: "Web arayüzü geliştirme ve dinamik etkileşimler",
                 },
+                {
+                    name: "Go",
+                    level: 50,
+                    description:
+                        "Piyasa verisi işleme ve strateji geliştirme (Meeapps stajı)",
+                },
             ],
         },
         {
@@ -132,14 +138,49 @@ const Skills = () => {
             skills: [
                 {
                     name: "SQLite",
-                    level: 45,
+                    level: 60,
                     description: "CRUD işlemleri ve veritabanı tasarımı",
                 },
                 {
-                    name: "Veritabanı Entegrasyonu",
+                    name: "PostgreSQL & MySQL",
                     level: 50,
+                    description: "İlişkisel veritabanı tasarımı ve SQL sorguları",
+                },
+                {
+                    name: "Microsoft SQL Server (MSSQL)",
+                    level: 50,
+                    description: "SQL Server Management Studio ile veritabanı yönetimi",
+                },
+                {
+                    name: "Veritabanı Entegrasyonu",
+                    level: 55,
                     description:
                         "PyQt5 ile veritabanı bağlantısı ve veri analizi işlemleri",
+                },
+            ],
+        },
+        {
+            title: "Temel Bilgisayar Bilimi",
+            skills: [
+                {
+                    name: "Veri Yapıları ve Algoritmalar",
+                    level: 70,
+                    description: "Temel veri yapıları, algoritma analizi ve problem çözme",
+                },
+            ],
+        },
+        {
+            title: "Araçlar",
+            skills: [
+                {
+                    name: "Git & GitHub",
+                    level: 70,
+                    description: "Sürüm kontrolü, ortak proje geliştirme ve kod inceleme",
+                },
+                {
+                    name: "SQL Server Management Studio",
+                    level: 55,
+                    description: "Veritabanı yönetimi ve sorgu geliştirme",
                 },
             ],
         },

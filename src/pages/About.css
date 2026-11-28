@@ -84,6 +84,20 @@
 
 .cv-download {
   margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.download-btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.download-btn-outline:hover {
+  background: var(--primary-color);
+  color: white;
 }
 
 .download-btn {

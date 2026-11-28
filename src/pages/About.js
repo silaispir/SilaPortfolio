@@ -31,10 +31,11 @@ const About = () => {
               </p>
               <p>
                 Şimdi bu teknik altyapımı; web geliştirme, yazılım geliştirme,
-                gömülü sistemler ve yapay zeka gibi alanlarda proje ve çalışma
-                yaparak geliştirmeye çalışıyorum. Programlama mantığına olan
+                gömülü sistemler ve yapay zeka gibi alanlarda staj yaparak hem
+                uygulamak hem de geliştirmek istiyorum. Programlama mantığına olan
                 hakimiyetim, analitik düşünme becerim ve yeni teknolojilere olan
-                ilgimle gerçek dünya projelerine katkı sağlamayı hedefliyorum.
+                ilgimle gerçek dünya projelerine katkı sağlamayı ve sektördeki
+                profesyonellerden öğrenmeyi hedefliyorum.
               </p>
 
               <div className="about-details">
@@ -71,6 +72,20 @@ const About = () => {
                     </li>
                   </ul>
                 </div>
+
+                <div className="detail-item">
+                  <h3>Sertifikalar</h3>
+                  <ul>
+                    <li>
+                      <span className="detail-title">
+                        CCNA: Introduction to Networks
+                      </span>
+                      <span className="detail-info">
+                        Cisco Networking Academy (Şubat 2026)
+                      </span>
+                    </li>
+                  </ul>
+                </div>
               </div>
               <motion.div
                   className="cv-download"
@@ -79,11 +94,19 @@ const About = () => {
                   transition={{ duration: 0.5, delay: 0.4 }}
               >
                 <a
-                    href="/files/sila-ispir-cv.docx"
-                    download
+                    href="/files/sila-ispir-cv.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="download-btn"
                 >
-                  CV İndir
+                  CV Görüntüle
+                </a>
+                <a
+                    href="/files/sila-ispir-cv.pdf"
+                    download="Sila-Ispir-CV.pdf"
+                    className="download-btn download-btn-outline"
+                >
+                  CV İndir (PDF)
                 </a>
               </motion.div>
             </motion.div>

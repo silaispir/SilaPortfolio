@@ -38,6 +38,7 @@ const Footer = () => {
                             <li><Link to="/about" onClick={(e) => handleLinkClick(e, '/about')}>Hakkımda</Link></li>
                             <li><Link to="/skills" onClick={(e) => handleLinkClick(e, '/skills')}>Yetenekler</Link></li>
                             <li><Link to="/portfolio" onClick={(e) => handleLinkClick(e, '/portfolio')}>Portfolyo</Link></li>
+                            <li><Link to="/experience" onClick={(e) => handleLinkClick(e, '/experience')}>Deneyim</Link></li>
                             <li><Link to="/contact" onClick={(e) => handleLinkClick(e, '/contact')}>İletişim</Link></li>
                         </ul>
                     </div>
