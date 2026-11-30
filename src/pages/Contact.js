@@ -299,7 +299,7 @@ const Contact = () => {
                                     <FaXTwitter />
                                 </motion.a>
                                 <motion.a
-                                    href="https://github.com"
+                                    href="https://github.com/silaispir"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="GitHub"
