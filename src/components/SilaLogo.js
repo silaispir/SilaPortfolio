@@ -16,9 +16,9 @@ const SilaLogo = ({ size = 56, className = "" }) => (
     >
         <defs>
             <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#6C63FF" />
-                <stop offset="50%" stopColor="#845EC2" />
-                <stop offset="100%" stopColor="#FF4D6D" />
+                <stop offset="0%" stopColor="#FFF3EA" />
+                <stop offset="50%" stopColor="#FFE1CF" />
+                <stop offset="100%" stopColor="#F2A27A" />
             </linearGradient>
         </defs>
 
@@ -28,7 +28,7 @@ const SilaLogo = ({ size = 56, className = "" }) => (
             width="48"
             height="48"
             rx="12"
-            fill="#2A2A2A"
+            fill="#140B0B"
             stroke="url(#logoGradient)"
             strokeWidth="2"
             initial={{ scale: 0.9, opacity: 0 }}
@@ -47,9 +47,9 @@ const SilaLogo = ({ size = 56, className = "" }) => (
         >
             <tspan
                 fill="url(#logoGradient)"
-                fontSize="32"
-                fontWeight="bold"
-                fontFamily="Arial, sans-serif"
+                fontSize="30"
+                fontWeight="400"
+                fontFamily="'Kaushan Script', cursive"
                 letterSpacing="0"
             >
                 SI

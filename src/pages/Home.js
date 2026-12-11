@@ -1,99 +1,84 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import HeadTracker from '../components/HeadTracker';
 import './Home.css';
+
+const skills = [
+  'Python',
+  'Java',
+  'C#',
+  'JavaScript',
+  'Go',
+  'React',
+  'HTML & CSS',
+  'PyQt5',
+  'Makine Öğrenmesi',
+  'Görüntü İşleme',
+  'SQL',
+  'Git & GitHub',
+];
+
+const ease = [0.22, 1, 0.36, 1];
 
 const Home = () => {
   return (
     <section className="home-section">
-      <div className="container home-container">
-        <div className="home-content-wrapper">
-          <motion.div 
+      <div className="home-hero">
+        <div className="container home-container">
+          <motion.div
             className="home-content"
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ 
-              duration: 1,
-              type: "spring",
-              bounce: 0.4
-            }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease }}
           >
-            <motion.h1 
-              className="hero-title"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              Merhaba, ben <span className="gradient-text">Sıla İspir</span>
-            </motion.h1>
+            <h1 className="hero-title">
+              <span className="hero-hello">Merhaba, ben</span>{' '}
+              <motion.span
+                className="hero-name"
+                initial={{ opacity: 0, x: -24, rotate: -4 }}
+                animate={{ opacity: 1, x: 0, rotate: -4 }}
+                transition={{ duration: 1, delay: 0.15, ease }}
+              >
+                Sıla İspir
+              </motion.span>
+            </h1>
             <h2 className="home-subtitle">Bilgisayar Mühendisliği Öğrencisi</h2>
             <p className="home-description">
-                Teknolojiye olan ilgim ve üretme tutkumla yazılım dünyasında kendime güçlü bir yol çizmeye çalışıyorum.
-                Yeni şeyler öğrenmek, problemleri yaratıcı çözümlerle aşmak ve sürekli gelişmek benim hem hedefim
-                hem de motivasyon kaynağım.
+              Teknolojiye olan ilgim ve üretme tutkumla yazılım dünyasında kendime güçlü bir yol çizmeye çalışıyorum.
+              Yeni şeyler öğrenmek, problemleri yaratıcı çözümlerle aşmak ve sürekli gelişmek benim hem hedefim
+              hem de motivasyon kaynağım.
             </p>
             <div className="home-buttons">
-              <Link to="/portfolio" className="btn">Projelerim</Link>
-              <Link to="/contact" className="btn btn-outline">İletişime Geç</Link>
+              <Link to="/portfolio" className="btn btn-light">Projelerim</Link>
+              <Link to="/contact" className="btn">İletişime Geç</Link>
             </div>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="profile-container"
-            initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ 
-              duration: 1.2,
-              delay: 0.3,
-              type: "spring",
-              bounce: 0.5
-            }}
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.2, ease }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
-              <div className="profile-frame">
-                <img src="/images/profile.jpg" alt="Sıla İspir" className="profile-image" />
-              </div>
-            </div>
+            <HeadTracker fallbackSrc="/images/sila-portrait.webp" alt="Sıla İspir illüstrasyonu" />
           </motion.div>
         </div>
-        
-        <motion.div 
-          className="home-skills-preview"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ 
-            duration: 0.8, 
-            delay: 0.5,
-            type: "spring",
-            stiffness: 100
-          }}
-        >
-          <div className="skills-tags">
-            <span className="skill-tag">Python</span>
-            <span className="skill-tag">Java</span>
-            <span className="skill-tag">C#</span>
-            <span className="skill-tag">JavaScript</span>
-            <span className="skill-tag">Go</span>
-            <span className="skill-tag">React</span>
-            <span className="skill-tag">HTML & CSS</span>
-            <span className="skill-tag">PyQt5</span>
-            <span className="skill-tag">Makine Öğrenmesi</span>
-            <span className="skill-tag">Görüntü İşleme</span>
-            <span className="skill-tag">SQL</span>
-            <span className="skill-tag">Git & GitHub</span>
-          </div>
-        </motion.div>
+      </div>
+
+      <div className="home-skills-preview">
+        <div className="skills-marquee">
+          {[0, 1].map((copy) => (
+            <div className="skills-tags" key={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
+              {skills.map((skill) => (
+                <span className="skill-tag" key={skill}>{skill}</span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
 
 export default Home;
-
-
-
-
-
-
-
-

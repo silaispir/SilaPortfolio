@@ -1,5 +1,4 @@
-/* Global reset and base styles */
-
+/* Global reset */
 * {
   margin: 0;
   padding: 0;
@@ -11,11 +10,8 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #333;
-  background-color: #fff;
   overflow-x: hidden;
 }
 
@@ -45,26 +41,24 @@ button {
   background: none;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Hide scrollbar for Chrome, Safari and Opera */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #120a0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FF4D6D;
-  border-radius: 3px;
+  background: #E60A05;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e03e5c;
+  background: #ff3b2f;
+}
+
+::selection {
+  background: #120a0a;
+  color: #FFF3EA;
 }

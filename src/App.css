@@ -1,58 +1,72 @@
-.sila-logo {
-  cursor: pointer;
-  transform-origin: center;
-  transition: all 0.3s ease;
-}
-
-.logo-animated {
-  animation: logoPop 2.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite alternate;
-  will-change: transform;
-}
-
-@keyframes logoPop {
-  0% {
-    transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 0 #6c63ff55);
-  }
-  60% {
-    transform: scale(1.08) rotate(-8deg);
-    filter: drop-shadow(0 0 8px #6c63ff88);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 0 #6c63ff55);
-  }
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ==========================================================
+   Sıla İspir — kırmızı / mürekkep siyahı / krem teması
+   Ana görseldeki (kırmızı zemin, siyah saç ve atlet, gümüş
+   takılar) paletten türetilmiştir.
+   ========================================================== */
 
 :root {
-  --primary-color: #6C63FF;
-  --secondary-color: #FF4D6D;
-  --accent-color: #845EC2;
-  --text-color: #F8F9FA;
-  --text-secondary: #CED4DA;
-  --bg-dark: #0A0F1C;
-  --bg-dark-lighter: #151C2E;
-  --bg-card: #1E2638;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.2);
-  --shadow-medium: 0 15px 35px rgba(0, 0, 0, 0.3);
-  --border-radius: 12px;
-  --transition-main: all 0.3s ease;
+  --red: #E60A05;          /* görselin zemin kırmızısı */
+  --red-hot: #FF2E1F;
+  --red-deep: #B80804;
+  --red-wine: #6E0603;
+  --ink: #140B0B;          /* saç ve atlet siyahı */
+  --ink-soft: #1F1212;
+  --ink-line: rgba(255, 243, 234, 0.12);
+  --cream: #FFF3EA;
+  --cream-dim: rgba(255, 243, 234, 0.78);
+  --cream-faint: rgba(255, 243, 234, 0.55);
+  --peach: #F2A27A;        /* ten tonu */
+  --silver: #E4E1E6;       /* kolye / küpe */
+
+  --font-script: 'Kaushan Script', 'Brush Script MT', cursive;
+  --font-body: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+
+  --radius: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 24px 50px -24px rgba(40, 0, 0, 0.65);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-main: all 0.35s var(--ease-out);
+
+  /* eski değişken adlarıyla uyum */
+  --primary-color: var(--red);
+  --secondary-color: var(--cream);
+  --text-color: var(--cream);
+  --text-secondary: var(--cream-dim);
+  --bg-card: var(--ink);
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.6;
-  color: var(--text-color);
-  background-color: var(--bg-dark);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  color: var(--cream);
+  background-color: var(--red);
+}
+
+/* Sulu boya / kağıt dokusu */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Kenarlarda hafif vinyet */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(90, 0, 0, 0.35) 100%);
 }
 
 .App {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -69,128 +83,149 @@ main {
   padding: 0 15px;
 }
 
+/* ---------- Sayfa başlıkları ---------- */
 .section-title {
-  font-size: 2.5rem;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 1.1;
   text-align: center;
-  margin-bottom: 60px;
-  color: var(--text-color);
+  color: var(--cream);
+  margin-bottom: 28px;
   position: relative;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
+  text-shadow: 0 6px 30px rgba(110, 6, 3, 0.45);
+}
+
+.section-title[data-kicker]::before {
+  content: attr(data-kicker);
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin-bottom: 6px;
+  text-shadow: none;
 }
 
 .section-title::after {
   content: '';
-  position: absolute;
-  width: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  bottom: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50px;
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: var(--cream);
+  opacity: 0.85;
 }
 
+/* ---------- Butonlar (videodaki hap butonlar) ---------- */
 .btn {
-  display: inline-block;
-  padding: 12px 28px;
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream);
+  background: var(--red);
+  border: 1.5px solid var(--cream);
+  box-shadow: 0 10px 24px -12px rgba(60, 0, 0, 0.8);
   cursor: pointer;
   transition: var(--transition-main);
-  text-decoration: none;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(74, 111, 220, 0.2);
 }
 
 .btn:hover {
-  background-color: #3a5dd0;
+  background: var(--cream);
+  color: var(--red);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(74, 111, 220, 0.3);
+  box-shadow: 0 16px 30px -14px rgba(60, 0, 0, 0.9);
 }
 
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.btn-outline,
+.btn-light {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}
+
+.btn-outline:hover,
+.btn-light:hover {
+  background: transparent;
+  color: var(--cream);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* ---------- Kartlar ---------- */
 .card {
-  background-color: var(--bg-card);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-soft);
+  background: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
   padding: 30px;
+  border: 1px solid var(--ink-line);
   transition: var(--transition-main);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.card:hover {
-  box-shadow: var(--shadow-medium);
-  transform: translateY(-5px);
-  border-color: rgba(74, 111, 220, 0.2);
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--cream);
 }
 
 .section-separator {
   width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(74, 111, 220, 0.2), transparent);
+  height: 1px;
+  background: var(--ink-line);
   margin: 60px 0;
 }
 
-/* Responsive ayarlar */
+/* ---------- Logo ---------- */
+.sila-logo {
+  cursor: pointer;
+  transform-origin: center;
+}
+
 @media (max-width: 768px) {
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 50px;
-  }
-
   .card {
-    padding: 25px;
+    padding: 24px;
   }
 }
 
-@media (max-width: 480px) {
-  .section-title {
-    font-size: 1.8rem;
-    margin-bottom: 40px;
-  }
-
-  .card {
-    padding: 20px;
-  }
-}
-
-/* Mobil uyumluluk için ek düzenlemeler */
 @media (max-width: 480px) {
   .container {
-    width: 95%;
-    padding: 0 10px;
+    width: 100%;
+    padding: 0 16px;
   }
 
   .btn {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-  }
-
-  .section-title {
-    font-size: 1.6rem;
-    margin-bottom: 35px;
+    padding: 12px 22px;
+    font-size: 0.76rem;
   }
 }
 
-/* Dokunmatik cihazlar için iyileştirmeler */
-@media (hover: none) {
-  .btn:active {
-    transform: translateY(-2px);
-    background-color: #3a5dd0;
-  }
-
-  .card:active {
-    transform: translateY(-3px);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

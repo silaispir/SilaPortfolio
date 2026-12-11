@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import HeadTracker from "../components/HeadTracker";
 import "./About.css";
 
 const About = () => {
@@ -7,7 +8,7 @@ const About = () => {
       <section className="about-section">
         <div className="container">
           <motion.h2
-              className="section-title"
+              className="section-title" data-kicker="Hakkımda"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -109,6 +110,17 @@ const About = () => {
                   CV İndir (PDF)
                 </a>
               </motion.div>
+            </motion.div>
+
+            <motion.div
+                className="about-portrait"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              <div className="about-portrait-frame">
+                <HeadTracker fallbackSrc="/images/sila-portrait.webp" alt="Sıla İspir illüstrasyonu" />
+              </div>
             </motion.div>
           </div>
         </div>

@@ -1,128 +1,137 @@
 .experience-page {
-  padding: 120px 0 80px;
-  min-height: 100vh;
-  background-color: var(--bg-dark);
+  padding: 130px 0 100px;
 }
 
 .experience-timeline {
   position: relative;
-  padding-left: 50px;
-  margin-top: 40px;
+  max-width: 860px;
+  margin: 50px auto 0;
+  padding-left: 40px;
 }
 
 .experience-timeline::before {
   content: '';
   position: absolute;
-  left: 15px;
-  top: 0;
-  height: 100%;
+  left: 21px;
+  top: 10px;
+  bottom: 10px;
   width: 2px;
-  background: var(--primary-color);
-  opacity: 0.3;
+  background: repeating-linear-gradient(to bottom, var(--cream) 0 8px, transparent 8px 16px);
+  opacity: 0.6;
 }
 
 .experience-item {
   position: relative;
   margin-bottom: 30px;
-  background: rgba(31, 38, 135, 0.15);
-  border-radius: 15px;
-  padding: 25px;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.experience-item:hover {
-  transform: translateX(10px);
-  background: rgba(31, 38, 135, 0.25);
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
-  border-color: var(--primary-color);
 }
 
 .experience-point {
   position: absolute;
-  left: -50px;
-  width: 30px;
-  height: 30px;
-  background: var(--primary-color);
+  left: -40px;
+  top: 22px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
+  background: var(--cream);
+  color: var(--red);
+  font-size: 1.05rem;
+  box-shadow: 0 0 0 6px var(--red), 0 10px 20px -6px rgba(60, 0, 0, 0.8);
 }
 
-.experience-item:hover .experience-point {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.1);
+.experience-content {
+  margin-left: 30px;
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
+}
+
+.experience-content:hover {
+  transform: translateX(6px);
+  border-color: rgba(230, 10, 5, 0.7);
 }
 
 .experience-date {
   display: inline-block;
-  padding: 5px 15px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  font-size: 0.9rem;
-  color: var(--primary-color);
-  margin-bottom: 15px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
 }
 
 .experience-title {
-  font-size: 1.5rem;
-  color: var(--text-color);
-  margin-bottom: 10px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--cream);
 }
 
 .experience-subtitle {
-  color: var(--primary-color);
-  font-size: 1.1rem;
-  margin-bottom: 15px;
-  font-weight: normal;
-}
-
-.experience-description {
-  color: var(--text-secondary);
-  line-height: 1.6;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--peach);
+  margin: 4px 0 16px;
 }
 
 .experience-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .experience-list li {
   position: relative;
-  padding-left: 20px;
-  margin-bottom: 8px;
-  color: var(--text-secondary);
-  line-height: 1.6;
+  padding-left: 22px;
+  color: var(--cream-dim);
+  line-height: 1.65;
 }
 
 .experience-list li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.65em;
+  top: 0.62em;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--primary-color);
+  background: var(--red);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+  .experience-page {
+    padding: 110px 0 70px;
+  }
+
   .experience-timeline {
-    padding-left: 30px;
+    padding-left: 0;
+  }
+
+  .experience-timeline::before {
+    display: none;
   }
 
   .experience-point {
-    left: -30px;
-    width: 25px;
-    height: 25px;
+    position: relative;
+    left: 0;
+    top: 0;
+    margin-bottom: -22px;
+    margin-left: 22px;
+    z-index: 1;
   }
 
-  .experience-title {
-    font-size: 1.3rem;
+  .experience-content {
+    margin-left: 0;
+    padding: 34px 22px 24px;
   }
 }

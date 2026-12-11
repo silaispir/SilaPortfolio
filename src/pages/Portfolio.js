@@ -183,7 +183,7 @@ const Portfolio = () => {
         >
             <div className="container">
                 <motion.h1
-                    className="section-title"
+                    className="section-title" data-kicker="Portfolyo"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
@@ -315,7 +315,7 @@ const Portfolio = () => {
                                         <motion.span
                                             key={index}
                                             whileHover={{
-                                                backgroundColor: "#FF4D6D",
+                                                backgroundColor: "#E60A05",
                                                 color: "white",
                                                 scale: 1.05,
                                             }}
