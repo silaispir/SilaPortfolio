@@ -4,10 +4,11 @@
   aspect-ratio: 1269 / 1240;
   user-select: none;
   -webkit-user-select: none;
+  contain: layout paint;
 }
 
 .head-fallback,
-.head-canvas {
+.head-body {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -17,8 +18,12 @@
 }
 
 .head-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .head-stage.is-ready .head-canvas {
@@ -26,6 +31,5 @@
 }
 
 .head-stage.is-ready .head-fallback {
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  visibility: hidden;
 }
